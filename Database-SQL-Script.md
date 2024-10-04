@@ -1,46 +1,56 @@
+Here’s the code in GitHub wiki format as requested:
+
 # MySQL Database Setup
 
-Execute the bellow SQL code one by one to set up the database in local.
+Execute the below SQL code one by one to set up the database locally.
 
 ## Table of Contents
 1. [Create Database Schema](#create-database-schema)
 2. [Use Database Schema](#use-database-schema)
 3. [Create User Type Table](#create-table-user_type)
-4. [Modifying Data](#modifying-data)
-5. [Data Types and Constraints](#data-types-and-constraints)
-6. [Joins and Relationships](#joins-and-relationships)
-7. [Aggregation and Grouping](#aggregation-and-grouping)
-8. [Subqueries and Views](#subqueries-and-views)
-9. [Indexing and Performance Optimization](#indexing-and-performance-optimization)
-10. [Transactions and Concurrency Control](#transactions-and-concurrency-control)
-11. [Advanced Topics](#advanced-topics)
-12. [Best Practices](#best-practices)
-13. [Recommended Learning Resources](#recommended-learning-resources)
-14. [Exercises and Solutions](#exercises-and-solutions)
-
+4. [Create User Info Table](#create-table-user_info)
+5. [Create Login Info Table](#create-table-login_info)
+6. [Create Password Info Table](#create-table-password_info)
+7. [Create Session Info Table](#create-table-session_info)
+8. [Create Exam Status Table](#create-table-exam_status)
+9. [Create Type Info Table](#create-table-type_info)
+10. [Create Path Info Table](#create-table-path_info)
+11. [Create University Info Table](#create-table-university_info)
+12. [Create User University Map Table](#create-table-user_university_map)
+13. [Create Exam Info Table](#create-table-exam_info)
+14. [Create Question Info Table](#create-table-question_info)
+15. [Create Option Info Table](#create-table-option_info)
+16. [Create Exam Question Map Table](#create-table-exam_question_map)
+17. [Create Question Option Map Table](#create-table-question_option_map)
+18. [Create Student Response Info Table](#create-table-stud_resp_info)
+19. [Create Student Response Feedback Info Table](#create-table-stud_resp_feedback_info)
+20. [Create Student Result Info Table](#create-table-stud_result_info)
 
 ## Create Database Schema
+```sql
+CREATE DATABASE online_testing;
 ```
-create database online_testing;
-```
+
 ## Use Database Schema
-```
+```sql
 use online_testing;
 ```
+
 ## Create Table USER_TYPE
 This table is created to distinguish between different types of users
-```
+```sql
 CREATE TABLE user_type (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE
 );
 ```
--- Table: user_info
-```
+
+## Create Table USER_INFO
+```sql
 CREATE TABLE user_info (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(100) NOT NULL,
-    last_name VARCHAR(100) ,
+    last_name VARCHAR(100),
     email VARCHAR(255) NOT NULL UNIQUE,
     is_active BOOL DEFAULT TRUE,
     registered_date DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -48,8 +58,9 @@ CREATE TABLE user_info (
     FOREIGN KEY (user_type_id) REFERENCES user_type(id)
 );
 ```
--- Table: login_info
-```
+
+## Create Table LOGIN_INFO
+```sql
 CREATE TABLE login_info (
     user_id INT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
@@ -60,8 +71,9 @@ CREATE TABLE login_info (
     FOREIGN KEY (user_id) REFERENCES user_info(user_id)
 );
 ```
--- Table: password_info
-```
+
+## Create Table PASSWORD_INFO
+```sql
 CREATE TABLE password_info (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -70,8 +82,9 @@ CREATE TABLE password_info (
     FOREIGN KEY (user_id) REFERENCES user_info(user_id)
 );
 ```
--- Table: session_info
-```
+
+## Create Table SESSION_INFO
+```sql
 CREATE TABLE session_info (
     session_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -81,37 +94,42 @@ CREATE TABLE session_info (
     FOREIGN KEY (user_id) REFERENCES user_info(user_id)
 );
 ```
--- Table: exam_status
-```
+
+## Create Table EXAM_STATUS
+```sql
 CREATE TABLE exam_status (
     status_id INT AUTO_INCREMENT PRIMARY KEY,
     status_name VARCHAR(100) NOT NULL UNIQUE
 );
 ```
--- Table: type_info
-```
+
+## Create Table TYPE_INFO
+```sql
 CREATE TABLE type_info (
     type_id INT AUTO_INCREMENT PRIMARY KEY,
     type_name VARCHAR(100) NOT NULL UNIQUE,
     description TEXT
 );
 ```
--- Table: path_info
-```
+
+## Create Table PATH_INFO
+```sql
 CREATE TABLE path_info (
     path_id INT AUTO_INCREMENT PRIMARY KEY,
     path VARCHAR(255) NOT NULL
 );
 ```
--- Table: university_info
-```
+
+## Create Table UNIVERSITY_INFO
+```sql
 CREATE TABLE university_info (
     university_id INT AUTO_INCREMENT PRIMARY KEY,
     university_name VARCHAR(255) NOT NULL UNIQUE
 );
 ```
--- Table: user_university_map
-```
+
+## Create Table USER_UNIVERSITY_MAP
+```sql
 CREATE TABLE user_university_map (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT,
@@ -120,8 +138,9 @@ CREATE TABLE user_university_map (
     FOREIGN KEY (univ_id) REFERENCES university_info(university_id)
 );
 ```
--- Table: exam_info
-```
+
+## Create Table EXAM_INFO
+```sql
 CREATE TABLE exam_info (
     exam_id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
@@ -141,8 +160,9 @@ CREATE TABLE exam_info (
     FOREIGN KEY (status_id) REFERENCES exam_status(status_id)
 );
 ```
--- Table: question_info
-```
+
+## Create Table QUESTION_INFO
+```sql
 CREATE TABLE question_info (
     question_id INT AUTO_INCREMENT PRIMARY KEY,
     question_title TEXT NOT NULL,
@@ -159,8 +179,9 @@ CREATE TABLE question_info (
     FOREIGN KEY (question_type_id) REFERENCES type_info(type_id)
 );
 ```
--- Table: option_info
-```
+
+## Create Table OPTION_INFO
+```sql
 CREATE TABLE option_info (
     option_id INT AUTO_INCREMENT PRIMARY KEY,
     option_text TEXT NOT NULL,
@@ -174,8 +195,9 @@ CREATE TABLE option_info (
     FOREIGN KEY (option_type_id) REFERENCES type_info(type_id)
 );
 ```
--- Table: exam_question_map
-```
+
+## Create Table EXAM_QUESTION_MAP
+```sql
 CREATE TABLE exam_question_map (
     exam_id INT,
     question_id INT,
@@ -184,8 +206,9 @@ CREATE TABLE exam_question_map (
     FOREIGN KEY (question_id) REFERENCES question_info(question_id)
 );
 ```
--- Table: question_option_map
-```
+
+## Create Table QUESTION_OPTION_MAP
+```sql
 CREATE TABLE question_option_map (
     question_id INT,
     option_id INT,
@@ -196,8 +219,8 @@ CREATE TABLE question_option_map (
 );
 ```
 
--- Table: stud_resp_info
-```
+## Create Table STUD_RESP_INFO
+```sql
 CREATE TABLE stud_resp_info (
     response_id INT AUTO_INCREMENT PRIMARY KEY,
     student_id INT,
@@ -213,8 +236,9 @@ CREATE TABLE stud_resp_info (
     FOREIGN KEY (option_id) REFERENCES option_info(option_id)
 );
 ```
--- Table: stud_resp_feedback_info
-```
+
+## Create Table STUD_RESP_FEEDBACK_INFO
+```sql
 CREATE TABLE stud_resp_feedback_info (
     feedback_id INT,
     feedback_provider_id INT,
@@ -228,8 +252,9 @@ CREATE TABLE stud_resp_feedback_info (
     FOREIGN KEY (response_id) REFERENCES stud_resp_info(response_id)
 );
 ```
--- Table: stud_result_info
-```
+
+## Create Table STUD_RESULT_INFO
+```sql
 CREATE TABLE stud_result_info (
     result_id INT AUTO_INCREMENT PRIMARY KEY,
     exam_id INT,
