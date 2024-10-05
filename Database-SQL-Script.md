@@ -6,25 +6,26 @@ Execute the below SQL code one by one to set up the database locally.
 
 ## Table of Contents
 1. [Create Database Schema](#create-database-schema)
-2. [Use Database Schema](#use-database-schema)
-3. [Create User Type Table](#create-table-user_type)
-4. [Create User Info Table](#create-table-user_info)
-5. [Create Login Info Table](#create-table-login_info)
-6. [Create Password Info Table](#create-table-password_info)
-7. [Create Session Info Table](#create-table-session_info)
-8. [Create Exam Status Table](#create-table-exam_status)
-9. [Create Type Info Table](#create-table-type_info)
-10. [Create Path Info Table](#create-table-path_info)
-11. [Create University Info Table](#create-table-university_info)
-12. [Create User University Map Table](#create-table-user_university_map)
-13. [Create Exam Info Table](#create-table-exam_info)
-14. [Create Question Info Table](#create-table-question_info)
-15. [Create Option Info Table](#create-table-option_info)
-16. [Create Exam Question Map Table](#create-table-exam_question_map)
-17. [Create Question Option Map Table](#create-table-question_option_map)
-18. [Create Student Response Info Table](#create-table-stud_resp_info)
-19. [Create Student Response Feedback Info Table](#create-table-stud_resp_feedback_info)
-20. [Create Student Result Info Table](#create-table-stud_result_info)
+1. [Use Database Schema](#use-database-schema)
+1. [Create User Type Table](#create-table-user_type)
+1. [Create User Info Table](#create-table-user_info)
+1. [Create Login Info Table](#create-table-login_info)
+1. [Create Last Login Info](#create-table-last_login_info)
+1. [Create Password Info Table](#create-table-password_info)
+1. [Create Session Info Table](#create-table-session_info)
+1. [Create Exam Status Table](#create-table-exam_status)
+1. [Create Type Info Table](#create-table-type_info)
+1. [Create Path Info Table](#create-table-path_info)
+1. [Create University Info Table](#create-table-university_info)
+1. [Create User University Map Table](#create-table-user_university_map)
+1. [Create Exam Info Table](#create-table-exam_info)
+1. [Create Question Info Table](#create-table-question_info)
+1. [Create Option Info Table](#create-table-option_info)
+1. [Create Exam Question Map Table](#create-table-exam_question_map)
+1. [Create Question Option Map Table](#create-table-question_option_map)
+1. [Create Student Response Info Table](#create-table-stud_resp_info)
+1. [Create Student Response Feedback Info Table](#create-table-stud_resp_feedback_info)
+1. [Create Student Result Info Table](#create-table-stud_result_info)
 
 ## Create Database Schema
 ```sql
@@ -68,6 +69,16 @@ CREATE TABLE login_info (
     temp_password VARCHAR(255),
     is_locked BOOL DEFAULT FALSE,
     attempts INT DEFAULT 0,
+    FOREIGN KEY (user_id) REFERENCES user_info(user_id)
+);
+```
+
+## Create Table LAST_LOGIN_INFO
+```sql
+CREATE TABLE last_login_info (
+    id INT PRIMARY KEY,
+    last_login DATETIME DEFAULT CURRENT_TIMESTAMP,
+    user_id INT,
     FOREIGN KEY (user_id) REFERENCES user_info(user_id)
 );
 ```
