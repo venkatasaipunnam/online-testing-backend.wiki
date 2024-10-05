@@ -76,7 +76,7 @@ CREATE TABLE login_info (
 ## Create Table LAST_LOGIN_INFO
 ```sql
 CREATE TABLE last_login_info (
-    id INT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     last_login DATETIME DEFAULT CURRENT_TIMESTAMP,
     user_id INT,
     FOREIGN KEY (user_id) REFERENCES user_info(user_id)
