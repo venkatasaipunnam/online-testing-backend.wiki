@@ -23,6 +23,7 @@ Execute the below SQL code one by one to set up the database locally.
 1. [Create Option Info Table](#create-table-option_info)
 1. [Create Exam Question Map Table](#create-table-exam_question_map)
 1. [Create Question Option Map Table](#create-table-question_option_map)
+1. [Create Student Exam Info Table](#create-table-stud_exam_info)
 1. [Create Student Response Info Table](#create-table-stud_resp_info)
 1. [Create Student Response Feedback Info Table](#create-table-stud_resp_feedback_info)
 1. [Create Student Result Info Table](#create-table-stud_result_info)
@@ -229,7 +230,18 @@ CREATE TABLE question_option_map (
     FOREIGN KEY (option_id) REFERENCES option_info(option_id)
 );
 ```
-
+## Create Table STUD_EXAM_INFO
+```sql
+CREATE TABLE stud_result_info (
+    stud_exam_id INT AUTO_INCREMENT PRIMARY KEY,
+    exam_id INT,
+    student_id INT,
+    start_time DATETIME,
+    end_time DATETIME,
+    FOREIGN KEY (exam_id) REFERENCES exam_info(exam_id),
+    FOREIGN KEY (student_id) REFERENCES user_info(user_id)
+);
+```
 ## Create Table STUD_RESP_INFO
 ```sql
 CREATE TABLE stud_resp_info (
