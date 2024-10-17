@@ -98,7 +98,7 @@ CREATE TABLE password_info (
 ## Create Table SESSION_INFO
 ```sql
 CREATE TABLE session_info (
-    session_id VARCHAR(40) PRIMARY KEY,
+    session_id CHAR(36) PRIMARY KEY,
     user_id INT NOT NULL,
     start_time DATETIME NOT NULL,
     end_time DATETIME,
