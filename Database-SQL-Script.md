@@ -27,6 +27,7 @@ Execute the below SQL code one by one to set up the database locally.
 1. [Create Student Response Info Table](#create-table-stud_resp_info)
 1. [Create Student Response Feedback Info Table](#create-table-stud_resp_feedback_info)
 1. [Create Student Result Info Table](#create-table-stud_result_info)
+1. [Create Exam Assigned Map Table](#create-table-exam_assigned_map)
 
 ## Create Database Schema
 ```sql
@@ -286,5 +287,15 @@ CREATE TABLE stud_result_info (
     total_points INT,
     FOREIGN KEY (exam_id) REFERENCES exam_info(exam_id),
     FOREIGN KEY (student_id) REFERENCES user_info(user_id)
+);
+```
+
+## Create Table exam_assigned_map
+```sql
+CREATE TABLE online_testing.exam_assigned_map (
+    exam_id INT,
+    email VARCHAR(100),
+    PRIMARY KEY (exam_id, email),
+    FOREIGN KEY (exam_id) REFERENCES exam_info(exam_id)
 );
 ```
